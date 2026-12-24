@@ -81,6 +81,7 @@ const Music=(()=>{
   yay:()=>[587.33,739.99,880].forEach((f,i)=>soft(f,f*1.12,.16,.5,i*.09,'triangle')),/* 噢！品品！ */
   sit:()=>{soft(150,80,.14,.7);note(bus,587.33,.12,.2,.4);note(bus,880,.22,.45,.45)},/* 找到座位 */
   lights:()=>{whoosh(bus,250,3200,0,.9,.5);[0,.3,.6].forEach(a=>soft(150,48,.22,.95,a));[587.33,739.99,880,1174.66].forEach(f=>note(bus,f,.9,.9,.2))},/* 開演 */
+  encore:()=>{[[440,.0],[587.33,.25]].forEach(([f,a],k)=>{[1,1.012,.5].forEach((m,i)=>soft(f*m*.94,f*m*(k?1:1.04),k?.32:.22,i===2?.3:.26,a,'triangle'));pat(a,1000,.55);pat(a+.03,1250,.35)})},/* 大家一起喊：安、可 */
   clap:()=>{const N=8;for(let p=0;p<N;p++){const step=.17+p*.011,f=880+p*130;for(let a=p?.25+p*.07:0,i=0;a<3;a+=step*(.93+Math.random()*.14),i++){const k=Math.min(1,.45+a/1.2)*Math.min(1,(3.15-a)/.9);pat(a,f*(.95+Math.random()*.1),(p?.5:.95)*k)}}}};/* 謝幕掌聲 */
  function cue(k){if(!live()||!CUE[k])return;if(!bus){bus=ctx.createGain();bus.gain.value=SFX*.75;bus.connect(ctx.destination)}CUE[k]();count(k)}
  return{tap,chapter,replay,cue,counts:()=>({...count}),state:()=>({on,armed,ctx:ctx&&ctx.state,vol:gain&&gain.gain.value,len:src&&src.buffer.duration,taps:tap.n||0,chapters:count.chapter||0,replays:count.replay||0})}})();
