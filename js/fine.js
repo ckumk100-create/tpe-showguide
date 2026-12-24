@@ -284,14 +284,14 @@ const hero=(v='smile')=>girl({...HERO,...(v==='think'?{eye:'up',m:'flat',low:dow
 /* 格紋：底色上疊直橫線 */
 const tartan=(x0,y0,w,h,q,st,a,b,c)=>{let d='',m='',n='';for(let x=x0;x<=x0+w;x+=st){d+=`M${x} ${y0}v${h}`;m+=`M${x+st*.34} ${y0}v${h}`;n+=`M${x+st*.66} ${y0}v${h}`}for(let y=y0;y<=y0+h;y+=st){d+=`M${x0} ${y}h${w}`;m+=`M${x0} ${y+st*.34}h${w}`;n+=`M${x0} ${y+st*.66}h${w}`}return g(`rotate(${q})`,l(d,a,st*.3,'opacity=".7"')+l(m,b,st*.09)+l(n,c,st*.07))};
 const plaidLegs=(sock,shoe,sh)=>['',MX].map(m=>`<g${m?` transform="${m}"`:''}>${skin(LEG)+cel('M-44 350Q-29 356 -13 350L-13 382H-44z',sock,{w:3,sh:mix(sock,'#7a5a9a',.25),o:[-3,0]})+cel('M-46 378C-48 386 -58 389 -59 397Q-59 404 -52 404H-15Q-11 404 -11 397L-12 378Q-29 386 -46 378z',shoe,{w:3.500,sh})}</g>`).join('');
-/* 第一場：黑色 V 領針織衫（白滾邊）、白襯衫、格紋領帶、格紋百褶裙 */
-const KNITB='#2b2a36';
-const outfitA=plaidLegs('#ffffff','#2d2838','#15121c')
- +cel('M-56 200H56C78 226 100 256 112 290Q98 301 82 294Q68 305 54 296Q40 307 27 298Q14 308 0 299Q-14 308 -27 298Q-40 307 -54 296Q-68 305 -82 294Q-98 301 -112 290C-100 256 -78 226 -56 200z','#e9e7f0',{sh:'#b5afc8',o:[-3,-6],in:tartan(-130,196,260,120,0,32,'#54516a','#2b2a36','#8d88a5')})+l('M-40 214L-80 290M-14 214L-27 294M14 214L27 294M40 214L80 290','#3b3850',2.600)
+/* 第一場：奶茶色 V 領針織衫（白滾邊）、白襯衫、咖啡格紋領帶、格紋百褶裙 */
+const KNITB='#cfa178';
+const outfitA=plaidLegs('#ffffff','#5c3622','#3d2216')
+ +cel('M-56 200H56C78 226 100 256 112 290Q98 301 82 294Q68 305 54 296Q40 307 27 298Q14 308 0 299Q-14 308 -27 298Q-40 307 -54 296Q-68 305 -82 294Q-98 301 -112 290C-100 256 -78 226 -56 200z','#f3e4d0',{sh:'#cdb196',o:[-3,-6],in:tartan(-130,196,260,120,0,32,'#96633f','#5c3622','#c08a5c')})+l('M-40 214L-80 290M-14 214L-27 294M14 214L27 294M40 214L80 290','#5c3622',2.600)
  +cel('M-30 100L0 196L30 100C20 114 -20 114 -30 100z','#ffffff',{w:3,sh:'#d9cfe8',o:[0,-3]})
- +cel('M-8 124H8L13 184L0 200L-13 184z','#d5d2e0',{w:2.600,sh:'#9d98b4',o:[-2,-3],in:tartan(-20,110,44,100,38,15,'#4a4760','#2b2a36','#fff')})+cel('M-10 114H10L7 128H-7z','#77738d',{w:2.600,sh:'#4a4760',o:[-1,-2]})
- +cel('M-32 100C-56 102 -74 108 -82 121C-74 148 -68 178 -68 212Q0 224 68 212C68 178 74 148 82 121C74 108 56 102 32 100L0 184z',KNITB,{sh:'#13121a',o:[-6,-6]})
- +l('M-38 104L0 190L38 104','#fff',3.400)+l('M-47 105L0 204L47 105','#fff',2.200)+cel('M-68 202Q0 215 68 202V214Q0 227 -68 214z',KNITB,{w:3,sh:'#13121a',o:[0,-5]})
+ +cel('M-8 124H8L13 184L0 200L-13 184z','#ecd3b4',{w:2.600,sh:'#b98d66',o:[-2,-3],in:tartan(-20,110,44,100,38,15,'#84502f','#5c3622','#fff')})+cel('M-10 114H10L7 128H-7z','#84502f',{w:2.600,sh:'#5c3622',o:[-1,-2]})
+ +cel('M-32 100C-56 102 -74 108 -82 121C-74 148 -68 178 -68 212Q0 224 68 212C68 178 74 148 82 121C74 108 56 102 32 100L0 184z',KNITB,{sh:'#a87850',o:[-6,-6]})
+ +l('M-38 104L0 190L38 104','#fff',3.400)+l('M-47 105L0 204L47 105','#fff',2.200)+cel('M-68 202Q0 215 68 202V214Q0 227 -68 214z',KNITB,{w:3,sh:'#a87850',o:[0,-5]})
  +cel(['M-32 95C-44 99 -48 104 -52 112L-26 138L-3 116z','M32 95C44 99 48 104 52 112L26 138L3 116z'],'#ffffff',{w:3,sh:'#d9cfe8',o:[-2,-3]});
 /* 第二場：淺灰紫羅紋長袖襯衫（深色車線、小黑釦）、深色格紋短褲、寬皮帶 */
 const RIB='#d3cbdc',RIBS='#a196b3',TW='#3d4152';
@@ -305,7 +305,7 @@ const outfitB=plaidLegs('#2d2838','#2d2838','#15121c')
 const hostArms=(col,sh,cf)=>{const sl=(a,b,c,k)=>{const w=[b[0]+(c[0]-b[0])*k,b[1]+(c[1]-b[1])*k],q=Math.atan2(c[1]-b[1],c[0]-b[0])*180/Math.PI+90;return g(`translate(${N(w[0])} ${N(w[1])}) rotate(${N(q)})`,cel('M-19 -9Q0 -13 19 -9L16 8H-16z',cf,{w:3,sh:mix(cf,'#7a5a9a',.25),o:[-3,0]}))+cel(tube([...a,21],[...b,18.5],[...w,16.500]),col,{sh})},cap=s=>e(s*54,127,15,17,col);
  const a=[-68,128],b=[-104,192],w=[-40,116],a2=[68,128],b2=[132,150],w2=[150,84];return micArm(a,b,w,20,{wx:-14,wy:18,mic:'#4a4366'})+sl(a,b,[w[0]-14,w[1]+18],.78)+cap(-1)+mv('o-talk',limb(a2,b2,w2,'open',20)+sl(a2,b2,w2,.8)+cap(1))};
 function host(v=0){
- const G=v?{hair:'#3b2f4a',k:2,b:0,a:'#d3cbdc',iris:'#6a5fb8',eye:'smile',m:'talk',body:outfitB,arms:hostArms(RIB,RIBS,RIB)}:{hair:'#8a5236',k:0,b:2,iris:'#8a5a2e',eye:'smile',m:'talk',body:outfitA,top:g('translate(70 -62) rotate(62)',cel('M-20 -4H20Q24 0 20 4H-20Q-24 0 -20 -4z','#cfd3ee',{w:2.600,o:[-1,-2]})),arms:hostArms(KNITB,'#13121a','#ffffff')};
+ const G=v?{hair:'#3b2f4a',k:2,b:0,a:'#d3cbdc',iris:'#6a5fb8',eye:'smile',m:'talk',body:outfitB,arms:hostArms(RIB,RIBS,RIB)}:{hair:'#8a5236',k:0,b:2,iris:'#8a5a2e',eye:'smile',m:'talk',body:outfitA,top:g('translate(70 -62) rotate(62)',cel('M-20 -4H20Q24 0 20 4H-20Q-24 0 -20 -4z','#cfd3ee',{w:2.600,o:[-1,-2]})),arms:hostArms(KNITB,'#a87850','#ffffff')};
  const win=(x,y)=>r(x,y,30,34,3,'#bfeaff',2.500)+l(`M${x+15} ${y}v34M${x} ${y+17}h30`,'#fff',2.500);
  const spk=x=>g(`translate(${x} 262)`,cel('M-24 -44H24V46H-24z','#4a4366',{w:3})+e(0,-22,11,11,'#8f86b8',2.500)+e(0,-22,4,4,K)+e(0,16,17,17,'#8f86b8',2.500)+e(0,16,7,7,K));
  const word=(s,c)=>[88,134,352,396].map((x,i)=>t(x,167+(i%3?4:0),s[i],28,c)).join('');
