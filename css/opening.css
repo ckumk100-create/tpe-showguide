@@ -1,0 +1,80 @@
+/* 開場 */
+#open{position:fixed;inset:0;height:var(--vh,100dvh);z-index:60;overflow:hidden;background:#2a0418;color:#2a0418;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+#open.out{clip-path:polygon(140% 0,240% 0,240% 100%,100% 100%);transition:clip-path .65s cubic-bezier(.6,0,.3,1);pointer-events:none}
+#open:not(.out){clip-path:polygon(-40% 0,240% 0,240% 100%,-80% 100%)}
+#skip{position:absolute;top:12px;right:12px;z-index:3;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#2a0418;border:3px solid #2a0418;font-size:15px;font-weight:900}
+#skip:focus-visible{outline:4px solid #ffe500;outline-offset:2px}
+.shot{position:absolute;inset:0;display:flex;flex-direction:column;animation:slap .42s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes slap{from{transform:translateX(105%) rotate(5deg)}to{transform:none}}
+.shot.snap{animation:none}
+.shot .pic{flex:1 1 0;min-height:0;overflow:hidden}.shot .pic>svg{display:block;width:100%;height:100%}
+.shot p{flex:none;margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;background:#ffe500;border-top:6px solid #2a0418;padding:18px 20px 22px;font-size:clamp(28px,calc(var(--vw,1vw)*4.2),58px);font-weight:900;line-height:1.25;letter-spacing:-.01em;text-align:center}
+.shot p span{white-space:nowrap;animation:say .4s .22s cubic-bezier(.2,1.4,.4,1) both}.shot p span+span{animation-delay:.34s}
+.shot p.ask{background:#fff}
+#open[data-i="6"] #skip{display:none}
+#open svg g.mv.mv{transform-box:view-box;transform-origin:0 0;transition:transform .5s cubic-bezier(.3,1.25,.5,1);will-change:transform}
+#open svg g.pin.pin{transform-box:view-box;transform-origin:0 0;animation:o-pin .42s cubic-bezier(.2,1.4,.4,1) both}@keyframes o-pin{from{opacity:0;transform:scale(.3) rotate(-8deg)}}
+#open .shot.snap .pin{animation:none}
+.shot.tt h2{top:50%}.tt h2 span{color:#fff;-webkit-text-stroke-color:#2a0418!important;font-size:1em!important}.shot.tt h2{top:45%;font-size:min(calc(var(--vw,1vw)*9.6),14.5vh)}.tt h2 b{color:#ffe500;font-size:1.32em;line-height:.9}.tt h2 span:nth-child(3){animation-delay:.36s}.shot.tt em{position:absolute;left:50%;top:76.5%;transform:translate(-50%,-50%);background:#2a0418;color:#fff;border:3px solid #fff;border-radius:99px;padding:5px 20px 7px;font-style:normal;font-weight:900;font-size:clamp(16px,2.6vh,24px);white-space:nowrap}.tt h2 span:nth-child(2){animation-delay:.22s}
+@keyframes say{from{opacity:0;transform:translateY(40%) scale(.9)}to{opacity:1;transform:none}}
+.shot h2{position:absolute;left:0;right:0;top:35%;transform:translateY(-50%);margin:0;display:grid;justify-items:center;font-size:min(calc(var(--vw,1vw)*11.4),14.5vh);font-weight:900;line-height:1.08;letter-spacing:-.03em;font-feature-settings:'palt'}
+.shot h2 span{white-space:nowrap;color:#fff;-webkit-text-stroke:.2em #2a0418;paint-order:stroke fill;animation:slam .45s .15s cubic-bezier(.2,1.5,.4,1) both}.shot h2 span:nth-child(2){animation-delay:.4s}.go h2 span:nth-child(3){animation-delay:.6s;font-size:1.24em;color:#ff2f7d;-webkit-text-stroke-color:#fff}
+@keyframes slam{from{opacity:0;transform:scale(2.2) rotate(-6deg)}to{opacity:1;transform:rotate(-3deg)}}
+#open svg g[class]{transform-box:fill-box}
+#open .bob{transform-origin:50% 100%;animation:o-bob 1.1s ease-in-out infinite alternate}@keyframes o-bob{from{transform:none}to{transform:translateY(-9px) rotate(1.4deg)}}
+#open .sway{transform-origin:50% 100%;animation:o-sway 1.4s ease-in-out infinite alternate}@keyframes o-sway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+#open .dance{transform-origin:50% 100%;animation:o-dance .92s ease-in-out infinite}@keyframes o-dance{0%,100%{transform:translateX(-9px) rotate(-4deg)}25%,75%{transform:translateY(-22px)}50%{transform:translateX(9px) rotate(4deg)}}
+#open .conf{animation:o-conf 3s linear infinite}@keyframes o-conf{to{transform:translate(30px,var(--h)) rotate(300deg)}}
+#open .pop{transform-origin:50% 50%;animation:o-pop 1.3s 2.8s both}@keyframes o-pop{0%{transform:scale(0)}25%{transform:scale(1.25)}38%,72%{transform:scale(1)}100%{transform:scale(0)}}
+#open .late{transform-origin:50% 50%;animation:o-late .4s 2.9s cubic-bezier(.2,1.6,.4,1) both}@keyframes o-late{from{transform:scale(0)}}
+#open .tilt{transform-origin:50% 100%;animation:o-tilt 1.2s .3s ease-in-out infinite alternate}@keyframes o-tilt{from{transform:rotate(-3deg)}to{transform:rotate(5deg)}}
+#open .q{transform-origin:50% 60%;animation:o-q .5s both cubic-bezier(.2,1.7,.4,1)}@keyframes o-q{from{transform:scale(0) rotate(-40deg)}}
+#open .jump{transform-origin:50% 100%;animation:o-jump .55s ease-in-out infinite alternate}@keyframes o-jump{from{transform:translateY(14px) scaleY(.97)}to{transform:translateY(-22px)}}
+#open .dash{animation:o-dash .4s linear infinite}@keyframes o-dash{to{transform:translateX(110px)}}
+@media(max-width:560px),(max-width:1000px) and (max-aspect-ratio:2/3){.shot p{min-height:112px;font-size:clamp(25px,calc(var(--vw,1vw)*7.6),34px);border-top-width:5px;padding:12px 10px 16px}.shot.go h2{font-size:calc(var(--vw,1vw)*14.6);top:42%}.shot.tt h2{font-size:calc(var(--vw,1vw)*12.4)}.shot.tt em{top:68%}#skip{top:8px;right:8px;font-size:14px;padding:0 15px}}
+@media(prefers-reduced-motion:reduce){#open *,#open.out{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}#open .conf{display:none}}
+/* 背景音樂開關：固定在右上角，開場和九站都在同一個位置 */
+#bgm{position:absolute;top:16px;right:max(20px,calc(50% - 640px));z-index:61;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 16px 0 12px;border-radius:99px;background:#fff;color:#2a0418;border:3px solid #2a0418;font-size:15px;font-weight:900;white-space:nowrap}
+#bgm svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#bgm svg>path:first-child{fill:currentColor}#bgm .w{display:none}#bgm:is([data-s=on],[data-s=wait]) .w,#bgm[data-s=load] .w{display:block}#bgm:is([data-s=on],[data-s=wait]) .x,#bgm[data-s=load] .x{display:none}
+#bgm:is([data-s=on],[data-s=load],[data-s=wait]){background:#ffe500}#bgm[data-s=on] .w path{animation:o-snd .8s ease-in-out infinite alternate}#bgm[data-s=on] .w path+path{animation-delay:-.4s}@keyframes o-snd{from{opacity:.25}to{opacity:1}}
+#bgm:focus-visible{outline:4px solid #ffe500;outline-offset:2px}
+#skip{top:16px;right:calc(max(20px,50% - 640px) + 126px)}.top{padding-right:130px}
+@media(max-width:560px),(max-width:1000px) and (max-aspect-ratio:2/3){#bgm{top:4px;right:8px;min-height:44px;width:44px;padding:0;justify-content:center;border-width:2.5px}#bgm svg{width:22px;height:22px}#bgm span{display:none}
+ #skip{top:4px;right:60px}
+ .top,[data-look="2"] .top{padding-right:46px;min-height:40px}}
+@media(prefers-reduced-motion:reduce){#bgm .w path{animation:none!important}}
+/* 公園舞台、按下追蹤、轉台 */
+#open .o-n{animation:o-note 1.9s ease-out infinite}@keyframes o-note{0%{opacity:0;transform:translateY(24px) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translateY(-46px) rotate(16deg)}}
+#open .o-fin{transform-box:view-box;animation:o-fin 2.4s both}@keyframes o-fin{0%,20%{transform:translate(150px,230px)}40%{transform:none}46%{transform:translate(-9px,-11px)}53%,78%{transform:none}92%,100%{transform:translate(150px,230px)}}
+#open .o-tap{transform-origin:50% 50%;animation:o-late .2s 1.08s both}
+#open .o-fol{animation:o-fol .2s 1.16s both}@keyframes o-fol{from{opacity:0}}
+#open .o-btn{transform-origin:50% 50%;animation:o-btn .4s 1.06s both}@keyframes o-btn{30%{transform:scale(.92)}65%{transform:scale(1.07)}}
+#open .late{animation-delay:1.25s}
+#open .o-press{transform-origin:50% 50%;animation:o-btn .3s .4s both}
+#open .o-spark{animation:o-fol .12s .48s both}
+#open .o-off{transform-box:view-box;animation:o-off .95s .5s both cubic-bezier(.4,0,.2,1)}@keyframes o-off{0%{transform:none}28%,62%{transform:translateX(-215px)}100%{transform:translateX(-460px)}}
+#open .o-snow{transform-box:view-box;animation:o-snow .24s steps(1) infinite}@keyframes o-snow{0%{transform:none}33%{transform:translate(-24px,-20px)}66%{transform:translate(-10px,-40px)}}
+#open .o-c1{animation:o-out .01s .5s both}@keyframes o-out{to{opacity:0}}#open .o-c2{animation:o-fol .01s .5s both}
+/* 會說話的嘴、跳舞換動作、字幕、主持人手勢 */
+#open .o-ma{animation:o-tog .5s steps(1) infinite}#open .o-mb{opacity:0;animation:o-tog .5s -.25s steps(1) infinite}@keyframes o-tog{0%{opacity:1}50%,100%{opacity:0}}
+#open .o-d{opacity:0;animation:o-d 2.16s steps(1) infinite}#open .o-d:first-of-type{opacity:1}@keyframes o-d{0%{opacity:1}16.66%,100%{opacity:0}}
+#open .o-lilt{transform-origin:70% 100%;transform-box:fill-box;animation:o-sway 1.1s ease-in-out infinite alternate}
+#open svg g:is(.o-sw,.o-fly,.o-talk){transform-box:view-box}
+#open .o-talk{transform-origin:68px 128px;animation:o-talk .9s ease-in-out infinite alternate}@keyframes o-talk{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+#open .o-pop{animation:o-late .35s .25s cubic-bezier(.2,1.6,.4,1) both}#open .o-dot{animation:o-dot .8s ease-in-out infinite alternate}@keyframes o-dot{from{transform:translateY(3px)}to{transform:translateY(-6px)}}
+/* 電視節目：甩、再甩、用力甩，海綿棒飛走。所有動作同一個 2.4 秒循環 */
+#open :is(.o-sw,.o-ha,.o-hb,.o-b0,.o-b1,.o-b2,.o-fly,.o-fa,.o-fb,.o-oh,.o-cut){animation:2.4s .95s infinite both}
+#open .o-sw{animation-name:o-sw!important}@keyframes o-sw{0%,8%{transform:rotate(-14deg);animation-timing-function:cubic-bezier(.6,0,.9,.6)}16%,20%{transform:rotate(66deg)}30%,33%{transform:rotate(-14deg);animation-timing-function:cubic-bezier(.6,0,.9,.6)}41%,45%{transform:rotate(66deg)}56%,60%{transform:rotate(-34deg);animation-timing-function:cubic-bezier(.6,0,.9,.6)}67%{transform:rotate(58deg)}74%,96%{transform:rotate(24deg)}100%{transform:rotate(-14deg)}}
+#open .o-b0{animation-name:o-b0!important;animation-timing-function:steps(1)!important}@keyframes o-b0{0%{opacity:1}10%{opacity:0}19%{opacity:1}22%{opacity:0}28%{opacity:1}35%{opacity:0}44%{opacity:1}47%{opacity:0}55%{opacity:1}61%,99%{opacity:0}100%{opacity:1}}
+#open .o-b1{opacity:0;animation-name:o-b1!important;animation-timing-function:steps(1)!important}@keyframes o-b1{0%{opacity:0}10%{opacity:1}16%{opacity:0}35%{opacity:1}41%{opacity:0}61%{opacity:1}67%,100%{opacity:0}}
+#open .o-b2{opacity:0;animation-name:o-b2!important;animation-timing-function:steps(1)!important}@keyframes o-b2{0%{opacity:0}16%{opacity:1}19%{opacity:0}22%{opacity:1}28%{opacity:0}41%{opacity:1}44%{opacity:0}47%{opacity:1}55%,100%{opacity:0}}
+#open :is(.o-ha,.o-fa){animation-name:o-ha!important;animation-timing-function:steps(1)!important}@keyframes o-ha{0%{opacity:1}65%{opacity:0}99%,100%{opacity:1}}
+#open :is(.o-hb,.o-fb,.o-oh){opacity:0;animation-name:o-hb!important;animation-timing-function:steps(1)!important}@keyframes o-hb{0%{opacity:0}65%{opacity:1}99%,100%{opacity:0}}
+#open .o-fly{opacity:0;animation-name:o-fly!important;animation-timing-function:linear!important}@keyframes o-fly{0%,64.9%{opacity:0;transform:rotate(55deg)}65%{opacity:1;transform:rotate(55deg)}76%{opacity:1;transform:translate(48px,-52px) rotate(330deg) scale(1.25)}88%{opacity:1;transform:translate(170px,-84px) rotate(640deg) scale(1.8)}88.1%,100%{opacity:0;transform:translate(170px,-84px)}}
+#open .o-cut{opacity:0;animation-name:o-cut!important}@keyframes o-cut{0%{opacity:.9}5%,96%{opacity:0}100%{opacity:.9}}
+@media(prefers-reduced-motion:reduce){#open .o-cut{display:none}}
+/* 三人舞台唱的那一句，飄起來再淡掉 */
+#open .o-lyr{animation:o-lyr 2.5s .3s ease-out infinite backwards}@keyframes o-lyr{0%{opacity:0;transform:translateY(16px) scale(.8)}12%{opacity:1;transform:none}82%{opacity:1;transform:translateY(-10px)}100%{opacity:0;transform:translateY(-20px)}}
+
+/* 手機頁首：名字一行、說明在下面一行 */
+@media(max-width:560px),(max-width:1000px) and (max-aspect-ratio:2/3){.top,[data-look="2"] .top{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}[data-look="2"] .top h1{font-size:20px;line-height:1.15}[data-look="2"] .top p{max-width:none;font-size:12px;line-height:1.3;white-space:nowrap}}
