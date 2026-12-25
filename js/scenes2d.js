@@ -14,7 +14,7 @@ const RIG={
  monitor(S,d){if(S.m){S.screen(300,270,1.22,0,d.wide);S.card(300,650,460,0,...(d.cards[1]||[0,0,0]),{top:1})}else{S.screen(480,256,1.36,0,d.wide)}
   const y=S.H;S.a+=O(R(S.W/2-190,y-74,380,60,10,'#eef1f6')+[...Array(18)].map((_,i)=>R(S.W/2-176+(i%9)*40,y-66+Math.floor(i/9)*24,32,18,3,'#ffffff',{w:2})).join(''));S.t+=S.m?'':[-1,1].map(k=>G(`translate(${S.W/2} ${y}) scale(${k} 1)`,Cap('M290 60Q230 20 170 0','#ff8fb3',74)+Cap('M170 -8L128 -34',SKIN,50))).join('')},
  page(S,d){const one=!d.cards.length;if(one){d.dev(S.W/2,S.m?S.oy+292:312,S.m?Math.min(1.24,.94*S.H/560):1.1,-4,{});return}
-  if(S.m){const x=S.ox,y=S.oy,c=d.cards,k=S.H/560>1.1?1:0;d.dev(x+150,y+(d.pk?296:292),d.pk?.86:.88,-3,{});S.card(x+446,y+136,290,2,...c[0]);S.card(x+446,y+(d.st==='letter'||d.pk?316:282),290,-2,...c[1],{mark:0});return}
+  if(S.m){const x=S.ox,y=S.oy,c=d.cards,k=S.H/560>1.1?1:0;d.dev(x+150,y+(d.pk?296:292),d.pk?.86:.88,-3,{});/* 上下兩張便籤的高度，讓中間留空隙：信件便籤比較高 */const Y=c[0][0]==='mail'?[108,312]:c[1][0]==='mail'?[126,318]:c[1][0]==='line'?[132,306]:d.st==='letter'?[136,316]:[130,296];S.card(x+446,y+Y[0],290,2,...c[0]);S.card(x+446,y+Y[1],290,-2,...c[1],{mark:0});return}
   if(S.m){d.dev(300,310,1.08,-4,{});S.card(300,684,470,2,...d.cards[0],{top:1})}else{d.dev(290,300,1,-6,{});S.card(690,150,380,3,...(d.cards[0]||[0,0,0]));S.card(660,330,330,-4,...(d.cards[1]||[0,0,0]),{mark:0});S.a+=O(G('translate(600 505)',P('M0 -40l12 26 28 3-21 19 6 28-25-14-25 14 6-28-21-19 28-3z','#ffd34f')))}},
  float(S,d){if(S.m){d.dev(300,408,.98,0,{hands:'LR'});S.card(300,76,460,-1,...(d.cards[0]||[0,0,0]),{top:1});S.card(300,694,400,1,...(d.cards[1]||[0,0,0]),{top:1,mark:0})}else{d.dev(480,322,1.02,0,{hands:'LR'});S.card(158,196,266,-4,...(d.cards[0]||[0,0,0]),{top:1});S.card(802,196,266,4,...(d.cards[1]||[0,0,0]),{top:1})}},
  zoom(S,d){if(!d.pk){d.dev(S.W/2,S.H/2+(S.m?0:20),S.m?1.42:1.12,0,{zoom:d.pk});return}const s=S.m?1.8:1.5,f=d.sc.focus||220;d.dev(S.W/2,S.H/2-(f-240)*s*(S.m?.5:.8),s,0,{zoom:1})},
@@ -64,7 +64,7 @@ function scene2d(st,v,beat,W,H){T=v;u=UI();const S=new Scene(W,H),m=S.m,i=v-1,rb
    else{const z=o.zoom?(m?1.62:1.75):s*1.02*(rig==='hands'&&!m?1.12:1);S.kiosk(x,o.zoom?H/2+z*30:y-10*s,z,rot,sc,{tap:beat?1:o.zoom||m?1:1})}
   }else{const n=[S.a.length,S.u.length,S.t.length];S.phone(x,y,s,rot,sc,o);
    /* 收到信時整支手機一起震動 */if(st==='letter'&&!beat||st==='survey'&&beat===4)['a','u','t'].forEach((k,i)=>S[k]=S[k].slice(0,n[i])+`<g class="buzz">${S[k].slice(n[i])}</g>`);
-   if(st==='survey'&&beat===2&&m){S.ticket(S.ox+446,S.oy+440,.78,-4,{hi:2})}else if(st==='survey'&&beat===2){const k=m?.98:.9;rig==='float'&&!m?S.ticket(480,520,.86,-3,{hi:1}):S.ticket(m?300:rig==='onehand'||rig==='page'?700:Math.min(W-190,x+(rig==='zoom'?170:250)),m?(rig==='hands'?640:rig==='panels'?440:rig==='zoom'?640:560):rig==='panels'?440:484,rig==='panels'?(m?.7:.78):k,-5,{hi:2})}}}};
+   if(st==='survey'&&beat===2&&m){S.ticket(S.ox+446,S.oy+464,.78,-4,{hi:2})}else if(st==='survey'&&beat===2){const k=m?.98:.9;rig==='float'&&!m?S.ticket(480,520,.86,-3,{hi:1}):S.ticket(m?300:rig==='onehand'||rig==='page'?700:Math.min(W-190,x+(rig==='zoom'?170:250)),m?(rig==='hands'?640:rig==='panels'?440:rig==='zoom'?640:560):rig==='panels'?440:484,rig==='panels'?(m?.7:.78):k,-5,{hi:2})}}}};
  RIG[rig](S,d);if(rig==='monitor'&&st==='survey'&&beat===2)S.ticket(m?300:770,m?470:470,m?.95:.85,-5,{hi:1});
  return S}
 
