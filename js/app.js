@@ -19,14 +19,14 @@ let show=null,raf=0,last=0,acc=0,job=0,cd=0,mobile=null;
 /* 手機場景的寬高跟著實際畫面比例走 */
 const frame=(w,h)=>{const q=w/Math.max(1,h);return q<600/560?[600,Math.round(600/q)]:[Math.round(560*q),560]};let drawn=0;
 const size=()=>[$('screen').offsetWidth,$('screen').offsetHeight],isM=w=>w<560||PHONE();
-/* 第 5 站：先是沒有通知的鎖定畫面，過場結束後手機震動、通知彈進來、響提示音，手指才出現 */
+/* 第 5 站（第 3 站的系統回信也會震動、響鈴）：先是沒有通知的鎖定畫面，過場結束後手機震動、通知彈進來、響提示音，手指才出現 */
 let ml=0;function mail(){const f=$('flat'),d=Math.max(0,HOLD-performance.now())+550;f.style.setProperty('--mail',d+'ms');f.querySelector('.note')?.addEventListener('animationend',e=>e.animationName==='notein'&&aimReal(f));ml=setTimeout(()=>Music.cue('mail'),d)}
 function three(){return three.p||(three.p=new Promise((ok,no)=>{if(window.THREE)return ok();const s=document.createElement('script');s.src=window.__three||'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=ok;s.onerror=no;document.head.append(s)}))}
 function loop(t){raf=requestAnimationFrame(loop);if(document.hidden)return;let dt=Math.max(.001,Math.min(.05,(t-last)/1000||.016));last=t;dt*=RATE[cur().id]||1;const clay=ver()===7;acc+=dt;if(clay&&acc<.095)return;show.step(clay?acc:dt);acc=0}
 function stop3(){cancelAnimationFrame(raf);raf=0}
 async function draw(snap=true){
  const s=cur(),id=++job,[w,h]=size();mobile=isM(w);drawn=w/h;clearInterval(cd);clearTimeout(ml);$('nudge').hidden=true;AUTO=S.play&&!still;$('screen').dataset.art=ver();$('screen').style.setProperty('--sp',speed());$('screen').classList.toggle('d3',!!s.d3);
- if(!s.d3){stop3();$('gl').hidden=$('labels').hidden=true;$('flat').hidden=false;$('wait').hidden=true;await mount2d($('flat'),s.id,ver(),S.beat,...(mobile?[...frame(w,h),1]:[960,600]));if(id!==job)return false;if(s.id==='letter'&&!S.beat&&!still)mail();
+ if(!s.d3){stop3();$('gl').hidden=$('labels').hidden=true;$('flat').hidden=false;$('wait').hidden=true;await mount2d($('flat'),s.id,ver(),S.beat,...(mobile?[...frame(w,h),1]:[960,600]));if(id!==job)return false;if((s.id==='letter'&&!S.beat||s.id==='survey'&&S.beat===4)&&!still)mail();
   if(s.id==='ticket'&&S.beat===0){let n=2;const t0=Math.max(performance.now(),HOLD)+500/speed(),put=()=>document.querySelectorAll('.cd').forEach(e=>e.textContent=n?`11:59:${60-n}`:'12:00:00');put();cd=setInterval(()=>{if(document.hidden||performance.now()<t0||(!S.play&&!still&&n===2))return;n--;put();if(n<=0){clearInterval(cd);setTimeout(()=>{if(id===job)go(S.st,1)},350/speed())}},still?600:1000/speed())}
   return true}
  $('flat').hidden=true;$('gl').hidden=$('labels').hidden=false;
@@ -72,7 +72,7 @@ function setPlay(on){clearTimeout(ut);S.play=on;AUTO=on&&!still;paint();if(on){i
 async function auto(cont){const id=++run,s=cur(),n=bts().length,f=$('flat'),ok=()=>id===run;
  const nudge=()=>{if(s.id==='notice'&&S.beat===0)$('nudge').hidden=false};
  if(!S.play){nudge();return}
- const t0=Math.max(performance.now(),HOLD),sp=speed(),fast=s.id==='survey'&&S.beat===n-1?1.5:sp,nap=async ms=>{ms*=PACE/fast;const t=performance.now();do await new Promise(r=>setTimeout(r,Math.min(100,ms)));while(ok()&&(document.hidden||performance.now()-t<ms));return ok()};
+ const t0=Math.max(performance.now(),HOLD),sp=speed(),fast=s.id==='survey'&&S.beat===3?1.5:sp,nap=async ms=>{ms*=PACE/fast;const t=performance.now();do await new Promise(r=>setTimeout(r,Math.min(100,ms)));while(ok()&&(document.hidden||performance.now()-t<ms));return ok()};
  const [a,b]=bts()[S.beat],read=PACE/sp*(cont?2200:Math.max(s.id==='show'?8400:s.d3?7100:4200,1700+(a+b).length*110));
  while(performance.now()<t0)if(!await nap(100))return;
  if(s.d3){do{if(!await nap(250))return}while(!(show&&show.key===code()&&show.idle())||performance.now()-t0<(n>1?read:0));if(s.id==='show'&&!S.beat&&!await nap(1000/PACE))return;/* 安可後多跳 0.7 秒（說明變長已多出約 0.38 秒，這裡補足） */if(s.id==='show'&&S.beat===1&&!await nap(320/PACE))return;if(!await nap(300))return}

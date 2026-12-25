@@ -1,7 +1,7 @@
 /* 第 1–5 站：手機與機台的螢幕內容、構圖方式、每一版的搭配 */
 const CARD={
  notice:[[['公演日期','12/18 到 12/20','RESET 公演 12 月場'],['去哪裡看','IG、官網、X','X 就是 Twitter']],[['範例場次','12/20 17:00','共四場'],['在哪裡','烏梅劇院','華山 1914 園區']],[['開始售票','12/4 12:00','以官網公告為準'],['票價','1,000 元','每次限購一張']]],
- survey:[[],[],[['找法一','ibon 訂單','看座位編號'],['找法二','紙本票','兩個號碼都有印']],[['填寫截止','12/13 23:59','日期為本次範例，\n實際截止日依官方公告為主'],['line','可登記同行者、','女性優先席、會員限定席']]],
+ survey:[[],[],[['找法一','ibon 訂單','看座位編號'],['找法二','紙本票','兩個號碼都有印']],[['填寫截止','12/13 23:59','日期為本次範例，\n實際截止日依官方公告為主'],['line','可登記同行者、','女性優先席、會員限定席']],[['mail','問卷系統回信',['標題類似','「SurveyCake |','謝謝您填寫了問卷」']],['再確認一次','有填寫成功嗎？','場次和編號也對一下']]],
  letter:[[['什麼時候','預計公演前1~2天寄送','※時間依官方公告為主'],['think',['該不會忘記填問卷？','難道我信箱打錯了？'],'也看一下垃圾信件']],[['領紀念票卡','15:30 到 16:55','依實際情況為準，盡量不要壓線去'],['遲到的話','聽工作人員安排','依照指示入場']]],
  /* 只留看的人需要的資訊，不重複畫面上已有的內容 */
  pickup:[[],[['取票序號在哪','訂單查詢','ibon 售票網'],['mail','取票通知信',['訂單成立後會收到，標題類似','【ibon售票系統】取票通知：','TPE48–RESET公演']]],[],[],[],[],[]]};
@@ -63,7 +63,7 @@ function scene2d(st,v,beat,W,H){T=v;u=UI();const S=new Scene(W,H),m=S.m,i=v-1,rb
   if(st==='pickup'){if(beat===2&&m){S.kiosk(x,S.oy+150,.6,rot,RS(()=>slip()),{tap:0});S.ticket(x,S.oy+372,1.2,-5,{hi:1});S.hold(x,S.oy+392,1.2)}else if(beat===2){if(!o.zoom)S.kiosk(x+(m?0:20),y-110,s*.6,rot,RS(()=>slip()),{tap:0});const k=o.zoom?1.7:m?s*1.18:Math.min(1.35,s*1.32);S.ticket(Math.min(x,W-190*k)||x,o.zoom?H/2:y+60,m?Math.min(k,1.35):k,rot-3,{hi:1});S.hold(Math.min(x,W-190*k)||x,(o.zoom?H/2:y+60)+18*k,k)}
    else{const z=o.zoom?(m?1.62:1.75):s*1.02*(rig==='hands'&&!m?1.12:1);S.kiosk(x,o.zoom?H/2+z*30:y-10*s,z,rot,sc,{tap:beat?1:o.zoom||m?1:1})}
   }else{const n=[S.a.length,S.u.length,S.t.length];S.phone(x,y,s,rot,sc,o);
-   /* 收到信時整支手機一起震動 */if(st==='letter'&&!beat)['a','u','t'].forEach((k,i)=>S[k]=S[k].slice(0,n[i])+`<g class="buzz">${S[k].slice(n[i])}</g>`);
+   /* 收到信時整支手機一起震動 */if(st==='letter'&&!beat||st==='survey'&&beat===4)['a','u','t'].forEach((k,i)=>S[k]=S[k].slice(0,n[i])+`<g class="buzz">${S[k].slice(n[i])}</g>`);
    if(st==='survey'&&beat===2&&m){S.ticket(S.ox+446,S.oy+440,.78,-4,{hi:2})}else if(st==='survey'&&beat===2){const k=m?.98:.9;rig==='float'&&!m?S.ticket(480,520,.86,-3,{hi:1}):S.ticket(m?300:rig==='onehand'||rig==='page'?700:Math.min(W-190,x+(rig==='zoom'?170:250)),m?(rig==='hands'?640:rig==='panels'?440:rig==='zoom'?640:560):rig==='panels'?440:484,rig==='panels'?(m?.7:.78):k,-5,{hi:2})}}}};
  RIG[rig](S,d);if(rig==='monitor'&&st==='survey'&&beat===2)S.ticket(m?300:770,m?470:470,m?.95:.85,-5,{hi:1});
  return S}
